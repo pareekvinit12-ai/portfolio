@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Travelo Animated</title>
+
+    <!-- React & Framer Motion via CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+      :root {
+        --tropical: linear-gradient(135deg, #ff7e5f, #feb47b);
+        --mountain: linear-gradient(135deg, #4568dc, #b06ab3);
+        --city: linear-gradient(135deg, #f46b45, #eea849);
+        --safari: linear-gradient(135deg, #11998e, #38ef7d);
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: #f9f9f9;
+        color: #222;
+      }
+      .hero {
+        background: linear-gradient(135deg, #2193b0, #6dd5ed);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1100px;
+        margin: 0 auto 40px;
+      }
+      .nav-links a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+      }
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+      .hero p {
+        margin-bottom: 20px;
+      }
+      .search-card {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px 15px;
+        border-radius: 50px;
+        backdrop-filter: blur(8px);
+      }
+      .search-card input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: white;
+        font-size: 16px;
+        margin-right: 10px;
+      }
+      .search-card button {
+        border: none;
+        background: white;
+        color: #2193b0;
+        padding: 8px 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 50px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .card {
+        border-radius: 16px;
+        padding: 20px;
+        color: white;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      }
+      .card.tropical { background: var(--tropical); }
+      .card.mountain { background: var(--mountain); }
+      .card.city { background: var(--city); }
+      .card.safari { background: var(--safari); }
+      .btn.small {
+        margin-top: 10px;
+        background: rgba(255,255,255,0.2);
+        padding: 8px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+      }
+      .footer {
+        background: #0f172a;
+        color: white;
+        padding: 20px 0;
+        margin-top: auto;
+      }
+      .footer .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .footer .socials a {
+        margin-left: 15px;
+        color: white;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { motion } = window["framer-motion"];
+
+      function Hero() {
+        return (
+          <motion.header
+            className="hero"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+          >
+            <motion.nav
+              className="nav"
+              initial={{ y: -50, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="logo">Travelo</div>
+              <div className="nav-links">
+                <a href="#destinations">Destinations</a>
+                <a href="#experiences">Experiences</a>
+                <a href="#contact">Contact</a>
+              </div>
+            </motion.nav>
+
+            <div className="hero-content">
+              <motion.h1 initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1, delay: 0.3 }}>
+                Explore the World with Us
+              </motion.h1>
+              <motion.p initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1, delay: 0.6 }}>
+                Amazing places, unforgettable experiences
+              </motion.p>
+              <motion.div className="search-card" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8, delay: 1 }}>
+                <i className="fas fa-search" style={{ marginLeft: "8px", marginRight: "6px" }}></i>
+                <input placeholder="Where do you want to go?" />
+                <motion.button whileTap={{ scale: 0.9 }}>Search</motion.button>
+              </motion.div>
+            </div>
+          </motion.header>
+        );
+      }
+
+      function Cards() {
+        const cards = [
+          { title: "Tropical Escape", desc: "Sunny beaches and cocktails", gradient: "tropical" },
+          { title: "Mountain Adventure", desc: "Hiking & stargazing", gradient: "mountain" },
+          { title: "City Break", desc: "Culture & nightlife", gradient: "city" },
+          { title: "Safari Journey", desc: "Wildlife & adventure", gradient: "safari" },
+        ];
+        return (
+          <section className="cards" id="destinations">
+            {cards.map((c, i) => (
+              <motion.div
+                key={c.title}
+                className={`card ${c.gradient}`}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.2, duration: 0.6 }}
+                whileHover={{ scale: 1.05 }}
+              >
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+                <a className="btn small" href="#">View Trips</a>
+              </motion.div>
+            ))}
+          </section>
+        );
+      }
+
+      function Footer() {
+        return (
+          <motion.footer className="footer" id="contact" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+            <div className="container small">
+              <p>© {new Date().getFullYear()} Travelo — All Rights Reserved</p>
+              <div className="socials">
+                <a href="#"><i className="fab fa-instagram"></i></a>
+                <a href="#"><i className="fab fa-twitter"></i></a>
+                <a href="#"><i className="fab fa-facebook"></i></a>
+              </div>
+            </div>
+          </motion.footer>
+        );
+      }
+
+      function App() {
+        return (
+          <div>
+            <Hero />
+            <Cards />
+            <Footer />
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    padding: 100px;
+    background-color: black;
+    position: absolute;
+}
+.triangle-up{
+    width: 0;
+    height: 0;
+    border-top: solid transparent;
+    border-right: 30px  solid transparent;
+    border-left: 30px  solid transparent;
+    border-bottom: 50px solid coral;
+    position: relative;
+    bottom: 20px;
+    z-index: 1;
+  
+  
+}
+.triangle-right{
+    width: 0;
+    height: 0;
+    border-top: solid transparent;
+    border-right: 30px  solid transparent;
+    border-left: 30px  solid transparent;
+    border-bottom: 50px solid rgb(80, 255, 138);
+    position: relative;
+    bottom: 40px;
+  
+}
+.triangle-down{
+    width: 0;
+    height: 0;
+    border-top: solid transparent;
+    border-right: 30px  solid transparent;
+    border-left: 30px  solid transparent;
+    border-bottom: 50px solid rgb(8, 0, 227);
+    position: relative;
+    bottom: 60px;
+    z-index: -1;
+  
+}
+.top{
+    position: relative;
+    left: 75px;
+    height: 80px;
+    width: 100px;
+    background-color: red;
+    border-radius: 20px 20px 0 0;
+    
+}
+section{
+    margin-top: 100px;
+    justify-content: center;
+}
+.center{
+
+    position: absolute;
+    margin-top: 15px;
+    height: 280px;
+    width: 250px;
+    background-color: red;
+    border-radius: 100px 100px 20PX 20PX;
+
+}
+.bottam{
+    position: relative;
+    top: 90PX;
+    left: 75PX;
+
+    height: 100px;
+    width: 100px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 100px 100px 100PX 100PX;
+    
+}
+.box-left{
+    margin-top: 500px;
+    width: 0;
+    height: 0;
+    border-top: 30px solid transparent;
+    border-right: 40px solid blue;
+    border-bottom: 30px solid transparent;
+    border-left: 20px solid transparent;
+position: absolute;
+}
+
+.box-right{
+height: 20px;
+width: 20px;
+background-color: blue;
+position: absolute;
+bottom: -440PX;
+left: 105PX;
+
+}
+
+    
+
